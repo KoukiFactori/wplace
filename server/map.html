@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+        #map {
+            height: 100vh;
+        }
+    </style>
+
+    <!-- Make sure you put this AFTER Leaflet's CSS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <script src="./colorfilter.js"></script>
+</head>
+
+<body>
+    <div id="map"></div>
+    <script>
+        // Initialize map
+        const map = L.map('map', {
+            zoomSnap: 0.25,
+            zoomControl: true,
+            minZoom: 6,
+            maxZoom: 11,
+            zoomDelta: 0.25,
+        }).setView([48.8610, 2.3420], 6);
+
+        const worldLayer = L.tileLayer.colorFilter('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            filter: ['grayscale:100%', 'invert:100%']
+        });
+        
+        worldLayer.addTo(map);
+
+        L.tileLayer('http://localhost:8080/maps/zoom/{z}/{x}-{y}.png', {
+            minZoom: 6,
+            maxZoom: 16,
+            filter: ['saturate:150%']
+        }).addTo(map);        
+    </script>
+</body>
+
+</html>
