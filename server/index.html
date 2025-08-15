@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Est-ce que Wplace fonctionne ?</title>
     <script>
         async function checkStatus() {
             const signal = AbortSignal.timeout(1500)
@@ -18,12 +18,14 @@
                 if (res.status != 200)
                     throw null;
 
+                document.title = 'Wplace fonctionne';
                 document.querySelector('.status').textContent = 'wplace is up'
                 document.body.classList.remove("offline")
                 document.body.classList.add("online")
             } catch (err) {
                 console.error(err)
-            
+
+                document.title = 'Wplace est down';
                 document.querySelector('.status').textContent = "wplace is down"
                 document.body.classList.remove("online")
                 document.body.classList.add("offline")
@@ -59,4 +61,5 @@
     <h1>Est-ce que WPlace fonctionne actuellement ?</h1>
     <div class="status">(Faut attendre 5s)</div>
 </body>
+
 </html>
