@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Est-ce que Wplace fonctionne ?</title>
+    <script>
+        let lastStatus;
+        async function checkStatus() {
+            const signal = AbortSignal.timeout(1500)
+
+            const res = await fetch("/health", {
+                signal,
+            });
+
+            const { status } = await res.json();
+            if (status == lastStatus) return;
+
+            if (status != 200) {
+                document.querySelector('.status').innerHTML = `<img src="./bae-down.png" alt="Wplace backend is down"></img>` 
+                document.body.classList.remove("online")
+                document.body.classList.add("offline")
+            } else {
+                document.querySelector('.status').innerHTML = `<img src="./cecilia-spin.gif" alt="Wplace backup is up"></img>`
+                document.body.classList.remove("offline")
+                document.body.classList.add("online")
+            }
+
+            lastStatus = status;
+        }
+
+        checkStatus();
+        setInterval(checkStatus, 5000);
+    </script>
+
+    <style>
+        body {
+            height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+
+            justify-content: center;
+            align-items: center;
+        }
+
+        .online {
+            background-color: lightgreen;
+        }
+
+        .offline {
+            background-color: lightcoral;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- <h1>Est-ce que WPlace fonctionne actuellement ?</h1> -->
+    <div class="status"></div>
+</body>
+
+</html>

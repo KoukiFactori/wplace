@@ -1,0 +1,16 @@
+{
+  "name": "wplace-downdetector",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "polka": "^0.5.2",
+    "puppeteer-core": "^24.15.0",
+    "serve-static": "^2.2.0"
+  }
+}

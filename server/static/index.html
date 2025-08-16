@@ -28,8 +28,6 @@
         const map = L.map('map', {
             zoomSnap: 0.25,
             zoomControl: true,
-            minZoom: 6,
-            maxZoom: 11,
             zoomDelta: 0.25,
         }).setView([48.8610, 2.3420], 6);
 
@@ -41,9 +39,9 @@
         
         worldLayer.addTo(map);
 
-        L.tileLayer('http://localhost:8080/maps/zoom/{z}/{x}-{y}.png', {
-            minZoom: 6,
-            maxZoom: 16,
+        L.tileLayer('/maps/zoom/{z}/{x}-{y}.png', {
+			minNativeZoom: 6,
+			maxNativeZoom: 11,
             filter: ['saturate:150%']
         }).addTo(map);        
     </script>
